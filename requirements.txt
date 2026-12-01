@@ -1,0 +1,4 @@
+flask
+edge-tts
+requests
+SpeechRecognition

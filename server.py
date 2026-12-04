@@ -201,16 +201,11 @@ def build_full_navigation_guidance(lat, lon, destination):
     return guidance_text, meta
 
 
-async def _save_edge_audio(text, filepath, voice=VOICE):
-    proxy = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY")
-    communicate = edge_tts.Communicate(text=text, voice=voice, proxy=proxy)
-    await communicate.save(filepath)
-
-
 def text_to_arabic_audio(text, voice=VOICE):
+    from gtts import gTTS
     filename = f"{uuid.uuid4().hex}.mp3"
     filepath = os.path.join(AUDIO_DIR, filename)
-    asyncio.run(_save_edge_audio(text, filepath, voice=voice))
+    gTTS(text=text, lang="ar").save(filepath)
     return filename
 
 

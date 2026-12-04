@@ -1,4 +1,4 @@
 flask
-edge-tts
 requests
-SpeechRecognition
+edge-tts
+SpeechRecognition 

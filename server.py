@@ -800,12 +800,9 @@ def build_full_navigation_guidance(lat, lon, destination):
     transport_advice = suggest_transportation(lat, lon, dest_lat, dest_lon, dist_km)
 
     guidance_text = (
-        f"الوجهة المطلوبة هي {clean_dest} في مصر. "
-        f"موقع المكان على الخريطة: {dest_full_name}. "
-        f"أنت الآن عند خط عرض {lat} وخط طول {lon}، والمكان يقع في اتجاه {direction} على بُعد حوالي {dist_km} كيلومتر، "
-        f"وزمن الوصول التقديري بالسيارة أو المواصلات حوالي {duration_min} دقيقة. "
-        f"المواصلات المقترحة: {transport_advice} "
-        f"خلي بالك من الطريق واتبع الإرشادات الصوتية والآمنة أثناء الحركة."
+        f"{clean_dest} على بعد حوالي {dist_km} كيلومتر في اتجاه {direction}، "
+        f"وتقريبًا {duration_min} دقيقة. "
+        f"{transport_advice}"
     )
 
     meta = {
@@ -1133,8 +1130,8 @@ def build_step_plan(lat, lon, destination, mode=None):
             steps.append({"text": f"قول للسواق أو الكمسري ينزلك قرب {destination}. المشوار حوالي {dist_km} كيلومتر. "
                                   "لما تنزل قولي كمل وأنا أكمل معاك مشي",
                           "replan_after": True})
-    intro = (f"تمام، رايحين {destination}، حوالي {dist_km} كيلومتر بـ{how} وتقريبًا {minutes} دقيقة. "
-             "هكون معاك خطوة بخطوة، قول كمل لما تخلص كل خطوة، أو كرر لو عايزني أعيد. خلي بالك من الطريق.")
+    intro = (f"تمام، رايحين {destination}. حوالي {dist_km} كيلومتر بـ{how}، وتقريبًا {minutes} دقيقة. "
+             "قول كمل لما تخلص كل خطوة.")
     meta = {"destination": destination, "found": True, "place_name": place["display_name"],
             "dest_lat": dlat, "dest_lon": dlon, "distance_km": dist_km, "mode": how,
             "estimated_minutes": minutes, "steps_count": len(steps)}

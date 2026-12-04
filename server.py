@@ -823,9 +823,10 @@ def build_full_navigation_guidance(lat, lon, destination):
     return guidance_text, meta
 
 
-async def _save_edge_audio(text, filepath, voice=VOICE):
-    communicate = edge_tts.Communicate(text=text, voice=voice)
-    await communicate.save(filepath)
+def _save_tts_audio(text, filepath):
+    # gTTS بدل edge-tts: edge-tts بيتصل بـ bing وده محجوب في الحساب المجاني
+    from gtts import gTTS
+    gTTS(text=text, lang="ar").save(filepath)
 
 
 def cleanup_old_audio(max_age_sec=3600):
@@ -844,7 +845,7 @@ def text_to_arabic_audio(text, voice=VOICE, fmt="mp3"):
     cleanup_old_audio()
     base = uuid.uuid4().hex
     mp3_path = os.path.join(AUDIO_DIR, f"{base}.mp3")
-    asyncio.run(_save_edge_audio(text, mp3_path, voice=voice))
+    _save_tts_audio(text, mp3_path)
     if fmt != "wav":
         return f"{base}.mp3"
     # WAV 16kHz mono 16-bit عشان الـ Pico يشغله مباشرة على السماعة
